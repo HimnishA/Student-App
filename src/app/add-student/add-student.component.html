@@ -1,0 +1,83 @@
+<div class="card">
+  <h2>Add Student</h2>
+
+  <form [formGroup]="studentForm" (ngSubmit)="onSave()">
+
+    <!-- NAME -->
+    <div class="form-row">
+      <label>Name *</label>
+      <input formControlName="name" type="text" />
+      <div class="error" *ngIf="name?.touched && name?.errors">
+        <div *ngIf="name?.errors?.['required']">Name is required.</div>
+        <div *ngIf="name?.errors?.['minlength']">
+          Minimum length is 5 characters.
+        </div>
+      </div>
+    </div>
+
+    <!-- CLASS -->
+    <div class="form-row">
+      <label>Class *</label>
+
+      <select formControlName="class">
+        <option value="">-- Select Class --</option>
+        <option *ngFor="let c of classes" [value]="c">{{ c }}</option>
+      </select>
+
+      <span class="class-message" *ngIf="classControl?.value === 'Class 9'">
+        You will appear in board exams soon. All the Best !!
+      </span>
+
+      <span class="class-message" *ngIf="classControl?.value === 'Class 6'">
+        Welcome to middle school!
+      </span>
+
+      <span class="class-message"
+        *ngIf="classControl?.value && classControl?.value !== 'Class 9' && classControl?.value !== 'Class 6'">
+        Education and hobby go hand in hand!
+      </span>
+
+      <div class="error" *ngIf="classControl?.touched && classControl?.errors">
+        Class is required.
+      </div>
+    </div>
+
+    <!-- GENDER -->
+    <div class="form-row">
+      <label>Gender *</label>
+      <label><input type="radio" formControlName="gender" value="Male" /> Male</label>
+      <label style="margin-left: 12px;"><input type="radio" formControlName="gender" value="Female" /> Female</label>
+
+      <div class="error" *ngIf="studentForm.get('gender')?.touched && studentForm.get('gender')?.errors">
+        Gender is required.
+      </div>
+    </div>
+
+    <!-- HAS HOBBY -->
+    <div class="form-row">
+      <label><input type="checkbox" formControlName="hasHobby" /> I have a hobby</label>
+    </div>
+
+    <!-- HOBBY INPUT -->
+    <div class="form-row" *ngIf="hasHobby?.value">
+      <label>Hobby</label>
+      <input type="text" formControlName="hobby" />
+    </div>
+
+    <!-- SUBJECT -->
+    <div class="form-row">
+      <label>Favourite Subject</label>
+      <select formControlName="favouriteSubject">
+        <option value="">-- None --</option>
+        <option *ngFor="let s of subjects" [value]="s">{{ s }}</option>
+      </select>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="form-actions">
+      <button type="submit">Save</button>
+      <button type="button" (click)="cancel()">Cancel</button>
+    </div>
+
+  </form>
+</div>

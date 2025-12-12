@@ -1,6 +1,19 @@
 import { bootstrapApplication } from '@angular/platform-browser';
-import { appConfig } from './app/app.config';
-import { App } from './app/app';
+import { importProvidersFrom } from '@angular/core';
+import { RouterModule, Routes } from '@angular/router';
 
-bootstrapApplication(App, appConfig)
-  .catch((err) => console.error(err));
+import { AppComponent } from './app/app.component';
+import { HomeComponent } from './app/home/home.component';
+import { AddStudentComponent } from './app/add-student/add-student.component';
+
+const routes: Routes = [
+  { path: '', component: HomeComponent },
+  { path: 'add', component: AddStudentComponent },
+  { path: '**', redirectTo: '' }
+];
+
+bootstrapApplication(AppComponent, {
+  providers: [
+    importProvidersFrom(RouterModule.forRoot(routes))
+  ]
+}).catch(err => console.error(err));

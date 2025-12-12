@@ -1,1 +1,27 @@
-/* You can add global styles to this file, and also import other style files */
+:root {
+  --menu-width: 220px;
+  --bg: #f7f9fc;
+  --card: #ffffff;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; font-family: Inter, Roboto, Arial, sans-serif; background: var(--bg); color: #222; }
+
+.app-shell { display: flex; min-height: 100vh; }
+.left-menu { width: var(--menu-width); padding: 20px; background: #f0f0f3; border-right: 1px solid #e6e9ee; }
+.left-menu h3 { margin-top: 0; }
+.left-menu nav a { display: block; margin: 8px 0; text-decoration: none; color: #1f2937; padding: 6px; border-radius: 6px; }
+.left-menu nav a.active { font-weight: 700; background: #e6eefc; }
+
+.content { flex: 1; padding: 24px; }
+.card { background: var(--card); padding: 16px; border-radius: 8px; box-shadow: 0 2px 8px rgba(15,20,25,0.04); }
+.student-row { padding: 12px 0; border-bottom: 1px solid #eee; }
+.student-row:last-child { border-bottom: none; }
+.form-row { margin-bottom: 12px; }
+.form-row label { display:block; margin-bottom:6px; font-weight:600; }
+.form-row input[type="text"], .form-row select { padding:8px 10px; width:320px; border:1px solid #ddd; border-radius:6px; }
+.error { color: #b91c1c; font-size:13px; margin-top:6px; }
+.class-message { margin-left: 12px; font-style: italic; color:#374151; }
+.form-actions button { margin-right: 8px; padding:8px 12px; border-radius:6px; border: none; cursor: pointer; }
+.form-actions button[type="submit"] { background:#2563eb; color:white; }
+.form-actions button[type="button"] { background:#e6eefc; color:#1f2937; }
